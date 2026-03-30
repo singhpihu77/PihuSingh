@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wise Travel Mode — Pihu Singh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#0a0a0a; --bg-card:#141414; --text-primary:#f0ede8; --text-secondary:#888; --accent:#e03e2d; --border:rgba(255,255,255,0.07); }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{background:var(--bg);color:var(--text-primary);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
+    .cursor{width:8px;height:8px;background:var(--accent);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:24px 48px;background:rgba(10,10,10,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+    .nav-logo{font-family:'Playfair Display',serif;font-size:18px;color:var(--text-primary);text-decoration:none;}
+    .nav-links{display:flex;gap:40px;list-style:none;}
+    .nav-links a{color:var(--text-secondary);text-decoration:none;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s;}
+    .nav-links a:hover{color:var(--text-primary);}
+    .project-hero{padding:140px 48px 80px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+    .project-hero-left h1{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,64px);font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin-bottom:24px;}
+    .project-hero-left p{color:var(--text-secondary);font-size:15px;line-height:1.8;margin-bottom:32px;}
+    .meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;border-top:1px solid var(--border);padding-top:32px;}
+    .meta-item label{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px;}
+    .meta-item span{font-size:14px;color:var(--text-primary);}
+    .project-hero-right img{width:100%;object-fit:cover;}
+    .project-body{max-width:1200px;margin:0 auto;padding:0 48px 100px;}
+    .image-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:3px;}
+    .image-grid img{width:100%;height:340px;object-fit:cover;display:block;}
+    .image-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-bottom:3px;}
+    .image-grid-3 img{width:100%;height:280px;object-fit:cover;display:block;}
+    .image-full{width:100%;height:500px;object-fit:cover;display:block;margin-bottom:3px;}
+    .project-video{width:100%;background:#1e1e1e;display:block;margin-bottom:3px;}
+    .project-video video{width:100%;display:block;}
+    .text-section{padding:64px 0;border-top:1px solid var(--border);margin-top:48px;}
+    .text-section h2{font-family:'Playfair Display',serif;font-size:28px;font-weight:400;margin-bottom:20px;color:var(--text-primary);}
+    .text-section p{color:var(--text-secondary);font-size:15px;line-height:1.8;max-width:680px;}
+    .more-projects{padding:80px 48px;border-top:1px solid var(--border);}
+    .more-projects h3{font-family:'Playfair Display',serif;font-size:24px;font-weight:400;margin-bottom:40px;}
+    .more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;max-width:1200px;margin:0 auto;}
+    .more-item{position:relative;overflow:hidden;aspect-ratio:4/3;display:block;text-decoration:none;background:var(--bg-card);}
+    .more-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s,filter 0.5s;filter:brightness(0.75);}
+    .more-item:hover img{transform:scale(1.04);filter:brightness(0.5);}
+    .more-item-info{position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(to top,rgba(0,0,0,0.9),transparent);}
+    .more-item-title{font-family:'Playfair Display',serif;font-size:16px;color:#fff;margin-bottom:4px;}
+    .more-item-tag{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s,transform 0.6s;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+    footer{padding:32px 48px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+    footer p{font-size:12px;color:var(--text-secondary);}
+    .footer-links{display:flex;gap:24px;}
+    .footer-links a{color:var(--text-secondary);text-decoration:none;font-size:12px;transition:color 0.2s;}
+    .footer-links a:hover{color:var(--text-primary);}
+    @media(max-width:900px){nav{padding:20px 24px;}.project-hero{grid-template-columns:1fr;padding:120px 24px 60px;gap:40px;}.project-body{padding:0 24px 80px;}.image-grid,.image-grid-3{grid-template-columns:1fr;}.more-grid{grid-template-columns:1fr 1fr;}.more-projects{padding:60px 24px;}}
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <nav>
+    <a href="index.html" class="nav-logo">Pihu Singh</a>
+    <ul class="nav-links">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="project-hero">
+    <div class="project-hero-left reveal">
+      <h1>Wise — Travel Mode</h1>
+      <p>Wise challenged designers to create a campaign that persuades parents of 15-17 year olds to set up the Young Explorer product — without marketing directly to teens. My response was Wise Travel Mode — a new feature concept that gives teens the tools to plan and budget their own trips, while keeping parents fully informed and in control.</p>
+      <div class="meta-grid">
+        <div class="meta-item"><label>Brief</label><span>D&AD New Blood Awards 2026</span></div>
+        <div class="meta-item"><label>Client</label><span>Wise</span></div>
+        <div class="meta-item"><label>Role</label><span>UX/UI · Campaign · Illustration</span></div>
+        <div class="meta-item"><label>Tools</label><span>Figma, Illustrator, Procreate</span></div>
+      </div>
+    </div>
+    <div class="project-hero-right reveal">
+      <img src="images/wise-thumb.png" alt="Wise Travel Mode" />
+    </div>
+  </div>
+
+  <div class="project-body">
+    <div class="image-grid reveal">
+      <img src="images/wise-1.png" alt="Wise mockup 1" />
+      <img src="images/wise-2.png" alt="Wise mockup 2" />
+    </div>
+    <div class="image-grid-3 reveal">
+      <img src="images/wise-3.png" alt="Wise mockup 3" />
+      <img src="images/wise-4.png" alt="Wise mockup 4" />
+      <img src="images/wise-5.png" alt="Wise mockup 5" />
+    </div>
+
+    <!-- VIDEO PLACEHOLDER -->
+    <div class="project-video reveal">
+      <video autoplay loop muted playsinline>
+        <source src="videos/wise-mockup.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <div class="text-section reveal">
+      <h2>The concept</h2>
+      <p>Travel Mode bridges the gap between teen independence and parental peace of mind. Teens plan their trip, set a budget, and submit it for parental approval. Once approved, the teen receives a digital boarding pass confirming their travel budget is live. The experience is gamified — teens unlock collectible stamps and postcards as they travel, making financial responsibility feel like an adventure rather than a chore.</p>
+    </div>
+
+    <div class="image-grid reveal">
+      <img src="images/wise-passport.png" alt="Wise Passport" />
+      <img src="images/wise-stamps.png" alt="Wise Stamps" />
+    </div>
+
+    <div class="text-section reveal">
+      <h2>The campaign</h2>
+      <p>A public transport advertising campaign targets parents directly — placed in tube stations, trains and bus stops where parents commute, positioned at the exact moment they're thinking about their kids' independence. Bold, confident copy rooted in Wise's existing brand language.</p>
+    </div>
+
+    <div class="image-grid reveal">
+      <img src="images/wise-ad-1.png" alt="Wise Ad 1" />
+      <img src="images/wise-ad-2.png" alt="Wise Ad 2" />
+    </div>
+
+    <div class="text-section reveal">
+      <h2>The result</h2>
+      <p>A fully considered UX feature and campaign that speaks to parents without talking down to teens — building trust, encouraging responsible spending habits, and making Wise the natural choice for a young person's first big adventure and every one after.</p>
+    </div>
+  </div>
+
+  <div class="more-projects">
+    <h3>More Projects</h3>
+    <div class="more-grid">
+      <a href="ambermind.html" class="more-item reveal"><img src="images/ambermind-thumb.png" alt="AmberMind" /><div class="more-item-info"><div class="more-item-title">AmberMind AI</div><div class="more-item-tag">Brand · UX/UI</div></div></a>
+      <a href="ophidia.html" class="more-item reveal"><img src="images/ophidia-thumb.png" alt="Ophidia" /><div class="more-item-info"><div class="more-item-title">Ophidia</div><div class="more-item-tag">Brand Identity</div></div></a>
+      <a href="wakeywakeyy.html" class="more-item reveal"><img src="images/wakey-thumb.png" alt="Wakey Wakey" /><div class="more-item-info"><div class="more-item-title">Wakey Wakey!</div><div class="more-item-tag">Brand · Packaging</div></div></a>
+    </div>
+  </div>
+
+  <footer><p>© 2026 Pihu Singh</p><div class="footer-links"><a href="https://linkedin.com" target="_blank">LinkedIn</a><a href="https://x.com" target="_blank">X</a></div></footer>
+  <script>
+    const cursor=document.getElementById('cursor');
+    document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';});
+    const reveals=document.querySelectorAll('.reveal');
+    const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+    reveals.forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>

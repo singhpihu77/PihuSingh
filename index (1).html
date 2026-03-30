@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pihu Singh — Brand, Packaging & Web Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg-card: #141414;
+      --bg-card2: #1a1a1a;
+      --text-primary: #f0ede8;
+      --text-secondary: #888;
+      --accent: #e03e2d;
+      --accent-dim: rgba(224, 62, 45, 0.15);
+      --border: rgba(255,255,255,0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* CUSTOM CURSOR */
+    .cursor {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease;
+    }
+
+    /* NODE NET CANVAS */
+    #node-canvas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 48px;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 120px 48px 80px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 60%, rgba(224,62,45,0.08) 0%, transparent 70%);
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.2s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 6vw, 72px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      min-height: 1.1em;
+    }
+
+    .hero-title .cursor-blink {
+      display: inline-block;
+      width: 3px;
+      height: 0.85em;
+      background: var(--accent);
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-bottom: 48px;
+      line-height: 1.6;
+      min-height: 1.6em;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 2.5s forwards;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 3s forwards;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 14px 32px;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: none;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      padding: 14px 32px;
+      border: 1px solid var(--border);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: none;
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover { border-color: var(--text-primary); transform: translateY(-1px); }
+
+    /* SECTION STYLES */
+    section { padding: 100px 48px; }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 48px;
+    }
+
+    /* WORK */
+    #work { padding-top: 80px; }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .work-grid .wide {
+      grid-column: span 2;
+    }
+
+    .work-item {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-card);
+      aspect-ratio: 4/3;
+      display: block;
+      text-decoration: none;
+    }
+
+    .work-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease, filter 0.6s ease;
+      filter: brightness(0.85);
+    }
+
+    .work-item:hover img {
+      transform: scale(1.04);
+      filter: brightness(0.6);
+    }
+
+    .work-item-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 24px;
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+      transform: translateY(8px);
+      transition: transform 0.3s ease;
+    }
+
+    .work-item:hover .work-item-info { transform: translateY(0); }
+
+    .work-item-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .work-item-tag {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* ABOUT */
+    #about {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+      color: var(--text-primary);
+    }
+
+    .about-text h2 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .about-text p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      padding: 48px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    /* SERVICES */
+    #services {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .services-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .service-item {
+      display: grid;
+      grid-template-columns: 80px 1fr 280px;
+      align-items: center;
+      gap: 40px;
+      padding: 32px 40px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: background 0.2s, border-color 0.2s;
+      overflow: hidden;
+    }
+
+    .service-item:hover {
+      background: var(--bg-card2);
+      border-color: rgba(224,62,45,0.3);
+    }
+
+    .service-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .service-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 400px;
+    }
+
+    .service-img {
+      height: 80px;
+      width: 100%;
+      object-fit: cover;
+      opacity: 0.7;
+      transition: opacity 0.3s;
+    }
+
+    .service-item:hover .service-img { opacity: 1; }
+
+    /* CONTACT */
+    #contact {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    #contact h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    #contact h2 em { font-style: italic; color: var(--accent); }
+
+    #contact p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .contact-email {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--text-primary);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 2px;
+      transition: color 0.2s;
+      display: inline-block;
+      margin-bottom: 48px;
+    }
+
+    .contact-email:hover { color: var(--accent); }
+
+    /* CALENDLY */
+    .calendly-wrapper {
+      margin-top: 48px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: var(--bg-card);
+    }
+
+    .calendly-inline-widget {
+      min-width: 320px;
+      height: 630px;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 32px 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p {
+      font-size: 12px;
+      color: var(--text-secondary);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--text-primary); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 20px 24px; }
+      section { padding: 80px 24px; }
+      .work-grid { grid-template-columns: 1fr 1fr; }
+      .work-grid .wide { grid-column: span 1; }
+      .about-inner { grid-template-columns: 1fr; gap: 48px; }
+      .service-item { grid-template-columns: 60px 1fr; }
+      .service-img { display: none; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      .work-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor" id="cursor"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Pihu Singh</a>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <canvas id="node-canvas"></canvas>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Freelance Designer — Nottingham</p>
+      <h1 class="hero-title" id="hero-title"><span class="cursor-blink"></span></h1>
+      <p class="hero-sub" id="hero-sub"></p>
+      <div class="hero-buttons">
+        <a href="#work" class="btn-primary">See my work</a>
+        <a href="#contact" class="btn-secondary">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <p class="section-label reveal">Selected Work</p>
+    <div class="work-grid">
+      <a href="ambermind.html" class="work-item wide reveal">
+        <img src="images/ambermind-thumb.png" alt="AmberMind AI" />
+        <div class="work-item-info">
+          <div class="work-item-title">AmberMind AI</div>
+          <div class="work-item-tag">Brand Identity · UX/UI Design</div>
+        </div>
+      </a>
+      <a href="wise.html" class="work-item reveal">
+        <img src="images/wise-thumb.png" alt="Wise Travel Mode" />
+        <div class="work-item-info">
+          <div class="work-item-title">Wise — Travel Mode</div>
+          <div class="work-item-tag">D&AD New Blood Awards · UX/UI</div>
+        </div>
+      </a>
+      <a href="wakeywakeyy.html" class="work-item reveal">
+        <img src="images/wakey-thumb.png" alt="Wakey Wakey" />
+        <div class="work-item-info">
+          <div class="work-item-title">Wakey Wakey!</div>
+          <div class="work-item-tag">Brand Identity · Packaging</div>
+        </div>
+      </a>
+      <a href="ophidia.html" class="work-item reveal">
+        <img src="images/ophidia-thumb.png" alt="Ophidia" />
+        <div class="work-item-info">
+          <div class="work-item-title">Ophidia</div>
+          <div class="work-item-tag">Brand Identity · Packaging</div>
+        </div>
+      </a>
+      <a href="webdesign.html" class="work-item wide reveal">
+        <img src="images/webdesign-thumb.png" alt="Web Design" />
+        <div class="work-item-info">
+          <div class="work-item-title">Dropbox & Slack — Redesign</div>
+          <div class="work-item-tag">Concept Redesign · UI/UX</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="about-text reveal">
+        <p class="section-label">About Me</p>
+        <h2>Design that makes brands <em>impossible to ignore.</em></h2>
+        <p>I'm Pihu — a freelance brand, packaging and web designer with 3+ years of design experience.</p>
+        <p>I work with founders and small businesses who are tired of looking like everyone else. My work lives across brand identities, packaging, illustration and websites — the kind of design that makes people stop and actually look twice.</p>
+        <p>When I'm not designing I'm probably experimenting with paint, sketching something weird, or finding new ways to make brands feel alive.</p>
+      </div>
+      <div class="about-stats reveal">
+        <div>
+          <div class="stat-number">3+</div>
+          <div class="stat-label">Years designing</div>
+        </div>
+        <div>
+          <div class="stat-number">5</div>
+          <div class="stat-label">Projects shipped</div>
+        </div>
+        <div>
+          <div class="stat-number">3</div>
+          <div class="stat-label">Disciplines</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <p class="section-label reveal">Services</p>
+    <div class="services-list">
+      <div class="service-item reveal">
+        <div class="service-num">(01)</div>
+        <div>
+          <div class="service-name">Brand Design</div>
+          <div class="service-desc">Logo, identity systems and brand guidelines for founders who want to look credible from day one.</div>
+        </div>
+        <img src="images/ambermind-thumb.png" alt="Brand Design" class="service-img" />
+      </div>
+      <div class="service-item reveal">
+        <div class="service-num">(02)</div>
+        <div>
+          <div class="service-name">Packaging & Illustration</div>
+          <div class="service-desc">Product packaging and custom illustration that feels crafted, tactile and completely yours.</div>
+        </div>
+        <img src="images/wakey-6.png" alt="Packaging" class="service-img" />
+      </div>
+      <div class="service-item reveal">
+        <div class="service-num">(03)</div>
+        <div>
+          <div class="service-name">Website Design</div>
+          <div class="service-desc">Landing pages and portfolio sites designed in Figma and shipped live. Built for startups and small teams.</div>
+        </div>
+        <img src="images/ambermind-4.png" alt="Web Design" class="service-img" />
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="reveal">Got a project in mind? <em>I'd love to hear about it.</em></h2>
+    <p class="reveal">Drop me an email or book a quick call below.</p>
+    <a href="mailto:Singhpihu0705@gmail.com" class="contact-email reveal">Singhpihu0705@gmail.com</a>
+    <div class="calendly-wrapper reveal">
+      <div class="calendly-inline-widget" data-url="https://calendly.com/singhpihu0705" style="min-width:320px;height:630px;"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Pihu Singh. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+      <a href="https://x.com" target="_blank">X</a>
+    </div>
+  </footer>
+
+  <!-- CALENDLY SCRIPT -->
+  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+
+  <script>
+    // CUSTOM CURSOR
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+
+    // NODE NET ANIMATION
+    const canvas = document.getElementById('node-canvas');
+    const ctx = canvas.getContext('2d');
+    const hero = document.getElementById('hero');
+    let mouseX = -1000, mouseY = -1000;
+    const ACCENT = '#e03e2d';
+    const NODE_COUNT = 60;
+    const CONNECTION_DIST = 140;
+    const MOUSE_ATTRACT = 120;
+
+    function resizeCanvas() {
+      canvas.width = hero.offsetWidth;
+      canvas.height = hero.offsetHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    hero.addEventListener('mousemove', e => {
+      const rect = hero.getBoundingClientRect();
+      mouseX = e.clientX - rect.left;
+      mouseY = e.clientY - rect.top;
+    });
+    hero.addEventListener('mouseleave', () => { mouseX = -1000; mouseY = -1000; });
+
+    const nodes = Array.from({ length: NODE_COUNT }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * 600,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: (Math.random() - 0.5) * 0.5,
+      r: Math.random() * 2 + 1.5,
+    }));
+
+    function animateNodes() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      nodes.forEach(node => {
+        // mouse attraction
+        const dx = mouseX - node.x;
+        const dy = mouseY - node.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < MOUSE_ATTRACT) {
+          node.vx += dx * 0.0008;
+          node.vy += dy * 0.0008;
+        }
+
+        // damping
+        node.vx *= 0.98;
+        node.vy *= 0.98;
+        node.x += node.vx;
+        node.y += node.vy;
+
+        // bounce
+        if (node.x < 0 || node.x > canvas.width) node.vx *= -1;
+        if (node.y < 0 || node.y > canvas.height) node.vy *= -1;
+        node.x = Math.max(0, Math.min(canvas.width, node.x));
+        node.y = Math.max(0, Math.min(canvas.height, node.y));
+
+        // draw node
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, node.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(224, 62, 45, 0.7)';
+        ctx.fill();
+      });
+
+      // draw connections
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const dx = nodes[i].x - nodes[j].x;
+          const dy = nodes[i].y - nodes[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < CONNECTION_DIST) {
+            const alpha = (1 - dist / CONNECTION_DIST) * 0.35;
+            ctx.beginPath();
+            ctx.moveTo(nodes[i].x, nodes[i].y);
+            ctx.lineTo(nodes[j].x, nodes[j].y);
+            ctx.strokeStyle = `rgba(224, 62, 45, ${alpha})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(animateNodes);
+    }
+    animateNodes();
+
+    // TYPEWRITER EFFECT
+    const titleEl = document.getElementById('hero-title');
+    const subEl = document.getElementById('hero-sub');
+    const titleText = 'Freelance Brand and Web Designer.';
+    const subText = 'Available for brand, packaging and web projects.';
+
+    let titleDone = false;
+
+    function typeWriter(el, text, speed, onDone) {
+      let i = 0;
+      const blink = el.querySelector('.cursor-blink');
+
+      function type() {
+        if (i < text.length) {
+          if (blink) {
+            blink.insertAdjacentText('beforebegin', text.charAt(i));
+          } else {
+            el.textContent += text.charAt(i);
+          }
+          i++;
+          setTimeout(type, speed);
+        } else {
+          if (blink) blink.remove();
+          if (onDone) onDone();
+        }
+      }
+      type();
+    }
+
+    setTimeout(() => {
+      typeWriter(titleEl, titleText, 45, () => {
+        setTimeout(() => {
+          subEl.style.opacity = '1';
+          subEl.style.transform = 'none';
+          typeWriter(subEl, subText, 30, null);
+        }, 200);
+      });
+    }, 500);
+
+    // SCROLL REVEAL
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
